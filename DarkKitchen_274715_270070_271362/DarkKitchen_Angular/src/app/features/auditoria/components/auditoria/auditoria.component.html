@@ -1,0 +1,78 @@
+<div class="container">
+  <h2>Auditoría</h2>
+
+  <mat-card class="filtros-card">
+    <mat-card-content>
+      <div class="filtros">
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha Desde</mat-label>
+          <input matInput type="datetime-local" [(ngModel)]="fechaDesde" name="fechaDesde" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha Hasta</mat-label>
+          <input matInput type="datetime-local" [(ngModel)]="fechaHasta" name="fechaHasta" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Entidad</mat-label>
+          <mat-select [(ngModel)]="nombreEntidad" name="nombreEntidad">
+            <mat-option value="PRODUCTO">PRODUCTO</mat-option>
+            <mat-option value="PROMOCION">PROMOCION</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>ID Entidad (opcional)</mat-label>
+          <input matInput [(ngModel)]="idEntidad" name="idEntidad" placeholder="Guid del elemento" />
+        </mat-form-field>
+
+        <div class="botones">
+          <button mat-raised-button color="primary" (click)="buscar()">Buscar</button>
+          <button mat-stroked-button (click)="limpiar()">Limpiar</button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (buscado) {
+    @if (registros.length === 0) {
+      <p class="sin-resultados">No se encontraron registros para los filtros seleccionados.</p>
+    } @else {
+      <table mat-table [dataSource]="registros" class="full-width">
+
+        <ng-container matColumnDef="fechaHora">
+          <th mat-header-cell *matHeaderCellDef>Fecha y Hora</th>
+          <td mat-cell *matCellDef="let r">{{ r.fechaHora | date:'dd/MM/yyyy HH:mm:ss' }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="nombreEntidad">
+          <th mat-header-cell *matHeaderCellDef>Entidad</th>
+          <td mat-cell *matCellDef="let r">{{ r.nombreEntidad }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="idEntidad">
+          <th mat-header-cell *matHeaderCellDef>ID Entidad</th>
+          <td mat-cell *matCellDef="let r">{{ r.idEntidad }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="descripcionCambio">
+          <th mat-header-cell *matHeaderCellDef>Descripción</th>
+          <td mat-cell *matCellDef="let r">{{ r.descripcionCambio }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="usuarioResponsable">
+          <th mat-header-cell *matHeaderCellDef>Usuario</th>
+          <td mat-cell *matCellDef="let r">{{ r.usuarioResponsable }}</td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    }
+  }
+</div>

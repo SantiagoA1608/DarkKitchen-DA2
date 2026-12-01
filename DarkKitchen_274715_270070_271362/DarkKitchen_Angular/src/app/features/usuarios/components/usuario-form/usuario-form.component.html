@@ -1,0 +1,42 @@
+﻿<div style="padding: 24px; max-width: 500px;">
+  <h2>{{ esEdicion ? 'Editar usuario' : 'Nuevo usuario' }}</h2>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Nombre</mat-label>
+    <input matInput [(ngModel)]="usuario.nombre" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Apellido</mat-label>
+    <input matInput [(ngModel)]="usuario.apellido" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" [(ngModel)]="usuario.email" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Teléfono (09XXXXXXX)</mat-label>
+    <input matInput [(ngModel)]="usuario.telefono" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>{{ esEdicion ? 'Nueva contraseña (dejar vacío para no cambiar)' : 'Contraseña' }}</mat-label>
+    <input matInput type="password" [(ngModel)]="usuario.contrasena" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Rol</mat-label>
+    <mat-select [(ngModel)]="usuario.rol">
+      <mat-option *ngFor="let r of roles" [value]="r">{{ r }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <p style="color: red;" *ngIf="error">{{ error }}</p>
+
+  <div style="display: flex; gap: 8px; margin-top: 8px;">
+    <button mat-raised-button color="primary" (click)="guardar()">Guardar</button>
+    <button mat-raised-button (click)="cancelar()">Cancelar</button>
+  </div>
+</div>

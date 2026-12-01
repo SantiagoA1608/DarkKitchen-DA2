@@ -1,0 +1,20 @@
+﻿<div style="padding: 24px; max-width: 400px;">
+  <h2>{{ esEdicion ? 'Editar tipo de envío' : 'Nuevo tipo de envío' }}</h2>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Nombre</mat-label>
+    <input matInput [(ngModel)]="tipo.nombre" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Precio</mat-label>
+    <input matInput type="number" [(ngModel)]="tipo.precio" />
+  </mat-form-field>
+
+  <p style="color: red;" *ngIf="error">{{ error }}</p>
+
+  <div style="display: flex; gap: 8px; margin-top: 8px;">
+    <button mat-raised-button color="primary" (click)="guardar()">Guardar</button>
+    <button mat-raised-button (click)="cancelar()">Cancelar</button>
+  </div>
+</div>

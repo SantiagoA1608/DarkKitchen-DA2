@@ -1,0 +1,195 @@
+<div class="import-container">
+  <!-- Header -->
+  <div class="header-section">
+    <button mat-stroked-button (click)="cancelar()" class="back-btn">
+      <mat-icon>arrow_back</mat-icon> Volver a Productos
+    </button>
+    <h1>Importación Dinámica de Productos</h1>
+    <p class="subtitle">Importe nuevos productos desde archivos externos en tiempo de ejecución sin recompilar la aplicación.</p>
+  </div>
+
+  <!-- Main Grid/Card -->
+  <mat-card class="main-card">
+    <mat-card-content>
+      
+      <!-- Progress Bar (Loading State) -->
+      <mat-progress-bar mode="indeterminate" *ngIf="loading" class="progress-bar"></mat-progress-bar>
+
+      <!-- Alert Errors -->
+      <div class="alert-box error-alert" *ngIf="error">
+        <mat-icon>error_outline</mat-icon>
+        <div class="alert-content">
+          <h4>Error en el Proceso</h4>
+          <p>{{ error }}</p>
+        </div>
+      </div>
+
+      <!-- Success State -->
+      <div class="success-state" *ngIf="success">
+        <div class="success-header animate-pop">
+          <div class="success-icon-wrapper">
+            <mat-icon class="success-icon">check_circle</mat-icon>
+          </div>
+          <h2>¡Importación Exitosa!</h2>
+          <p>Se han importado y registrado <strong>{{ importedProducts.length }}</strong> productos correctamente en el sistema.</p>
+        </div>
+
+        <!-- Imported Products Gallery -->
+        <div class="imported-products-section" *ngIf="importedProducts.length > 0">
+          <h3>Productos Creados:</h3>
+          <div class="products-grid">
+            <div class="product-card" *ngFor="let prod of importedProducts">
+              <div class="product-image-container">
+                <ng-container *ngIf="prod.linksImagenes && prod.linksImagenes.length > 0; else noImage">
+                  <img [src]="prod.linksImagenes[0]" alt="{{ prod.nombre }}" class="product-img" onerror="this.src='public/no-image.png'; this.onerror=null;">
+                </ng-container>
+                <ng-template #noImage>
+                  <div class="no-image-placeholder">
+                    <mat-icon>image_not_supported</mat-icon>
+                    <span>Sin Imagen</span>
+                  </div>
+                </ng-template>
+                <span class="category-badge">{{ prod.categoria }}</span>
+              </div>
+              <div class="product-details">
+                <div class="product-header">
+                  <h4>{{ prod.nombre }}</h4>
+                  <span class="product-price">$ {{ prod.precio | number:'1.2-2' }}</span>
+                </div>
+                <p class="product-code">Código: <strong>{{ prod.codigo }}</strong></p>
+                <p class="product-desc">{{ prod.descripcion }}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="success-actions">
+          <button mat-raised-button color="primary" (click)="success = false; importedProducts = []; error = null;">
+            Importar Más Archivos
+          </button>
+          <button mat-stroked-button (click)="cancelar()" class="margin-left">
+            Ir a la Lista de Productos
+          </button>
+        </div>
+      </div>
+
+      <!-- Selection & Upload Form -->
+      <div *ngIf="!success" [formGroup]="importForm">
+        
+        <!-- Step 1: Importer Selection -->
+        <div class="step-container">
+          <div class="step-header">
+            <span class="step-number">1</span>
+            <h3>Seleccione el Formato de Origen</h3>
+          </div>
+          
+          <div class="importer-grid" *ngIf="importadores.length > 0; else noImporters">
+            <div 
+              class="importer-card" 
+              *ngFor="let imp of importadores"
+              [class.selected]="selectedImporterName === imp.nombre"
+              (click)="selectImporter(imp.nombre)"
+            >
+              <div class="importer-icon-wrapper">
+                <mat-icon class="importer-icon">
+                  {{ imp.nombre.toLowerCase().includes('json') ? 'code' : imp.nombre.toLowerCase().includes('xml') ? 'settings_ethernet' : 'description' }}
+                </mat-icon>
+              </div>
+              <div class="importer-info">
+                <h4>{{ imp.nombre }}</h4>
+                <p>{{ imp.descripcion }}</p>
+              </div>
+              <div class="selection-indicator">
+                <mat-icon>check_circle</mat-icon>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noImporters>
+            <div class="empty-state" *ngIf="!loading">
+              <mat-icon class="empty-icon">warning</mat-icon>
+              <p>No se encontraron importadores dinámicos disponibles en el backend.</p>
+              <p class="small">Asegúrese de haber colocado los DLLs de los importadores en la carpeta <code>/Plugins</code> del servidor.</p>
+              <button mat-button color="primary" (click)="cargarImportadores()" class="retry-btn">
+                <mat-icon>refresh</mat-icon> Reintentar Cargar
+              </button>
+            </div>
+          </ng-template>
+        </div>
+
+        <!-- Step 2: File Upload -->
+        <div class="step-container animate-fade" *ngIf="selectedImporterName">
+          <div class="step-header">
+            <span class="step-number">2</span>
+            <h3>Suba su Archivo de Datos</h3>
+          </div>
+
+          <!-- Drag and Drop Box -->
+          <div 
+            class="dropzone" 
+            [class.drag-over]="dragOver"
+            (dragover)="onDragOver($event)"
+            (dragleave)="onDragLeave($event)"
+            (drop)="onDrop($event)"
+            (click)="fileInput.click()"
+            *ngIf="!selectedFile"
+          >
+            <input 
+              #fileInput 
+              type="file" 
+              (change)="onFileSelected($event)" 
+              style="display: none;"
+            >
+            <mat-icon class="upload-icon">cloud_upload</mat-icon>
+            <p class="upload-text">Arrastre y suelte su archivo aquí, o <span class="browse-link">busque en su equipo</span></p>
+            <p class="upload-hint">El archivo será procesado por <strong>{{ selectedImporterName }}</strong></p>
+          </div>
+
+          <!-- Selected File Details -->
+          <div class="file-details-card" *ngIf="selectedFile">
+            <div class="file-info-container">
+              <mat-icon class="file-icon">insert_drive_file</mat-icon>
+              <div class="file-meta">
+                <span class="file-name">{{ selectedFile.name }}</span>
+                <span class="file-size">{{ (selectedFile.size / 1024) | number:'1.0-2' }} KB</span>
+              </div>
+            </div>
+            <button mat-icon-button color="warn" (click)="removeFile()" matTooltip="Quitar archivo">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+
+          <!-- File Validation Error -->
+          <div class="file-error" *ngIf="fileError">
+            <mat-icon>warning</mat-icon>
+            <span>{{ fileError }}</span>
+          </div>
+        </div>
+
+        <!-- Step 3: Actions -->
+        <div class="actions-section" *ngIf="selectedImporterName && selectedFile">
+          <button 
+            mat-raised-button 
+            color="primary" 
+            class="action-btn import-btn" 
+            [disabled]="loading || importForm.invalid || !selectedFile"
+            (click)="submitImport()"
+          >
+            <mat-icon>publish</mat-icon> Iniciar Importación
+          </button>
+          
+          <button 
+            mat-button 
+            (click)="cancelar()" 
+            class="action-btn"
+            [disabled]="loading"
+          >
+            Cancelar
+          </button>
+        </div>
+
+      </div>
+
+    </mat-card-content>
+  </mat-card>
+</div>

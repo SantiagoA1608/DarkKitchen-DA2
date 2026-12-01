@@ -1,0 +1,53 @@
+<div class="container">
+  <div class="header">
+    <h2>Promociones</h2>
+    @if (esAdmin()) {
+      <button mat-raised-button color="primary" (click)="irACrear()">
+        Nueva Promoción
+      </button>
+    }
+  </div>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <table mat-table [dataSource]="promociones" class="full-width">
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let promo">{{ promo.nombre }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechaDesde">
+      <th mat-header-cell *matHeaderCellDef>Desde</th>
+      <td mat-cell *matCellDef="let promo">{{ promo.fechaDesde | date:'dd/MM/yyyy' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="fechaHasta">
+      <th mat-header-cell *matHeaderCellDef>Hasta</th>
+      <td mat-cell *matCellDef="let promo">{{ promo.fechaHasta | date:'dd/MM/yyyy' }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="porcentajeDescuento">
+      <th mat-header-cell *matHeaderCellDef>Descuento</th>
+      <td mat-cell *matCellDef="let promo">{{ promo.porcentajeDescuento }}%</td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let promo">
+        @if (esAdmin()) {
+          <button mat-icon-button color="primary" (click)="irAEditar(promo.id)">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="accent" (click)="irAProductos(promo.id)">
+            <mat-icon>inventory</mat-icon>
+          </button>
+        }
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

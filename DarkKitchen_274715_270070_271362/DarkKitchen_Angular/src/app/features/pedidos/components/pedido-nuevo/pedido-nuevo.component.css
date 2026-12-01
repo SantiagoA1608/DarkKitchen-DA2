@@ -1,0 +1,357 @@
+.order-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-section {
+  margin-bottom: 24px;
+}
+
+.header-section h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 6px 0;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* Dual Panel Layout */
+.order-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.panel-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #334155;
+  margin: 0 0 20px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panel-title mat-icon {
+  color: #3f51b5;
+}
+
+/* Product Selection */
+.product-selector-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr auto;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 20px;
+}
+
+.add-btn {
+  height: 56px;
+  font-weight: 600;
+  padding: 0 24px;
+}
+
+/* Cart Table */
+.cart-table {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: separate;
+}
+
+.cart-table th {
+  font-weight: 600 !important;
+  color: #475569 !important;
+  background: #f8fafc !important;
+}
+
+.cart-table td {
+  padding: 12px 16px !important;
+}
+
+.quantity-display {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-btn {
+  min-width: 32px !important;
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  line-height: 32px !important;
+}
+
+.no-items-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  color: #94a3b8;
+  border: 2px dashed #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  margin: 10px 0;
+}
+
+.no-items-placeholder mat-icon {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+}
+
+/* Address Fields */
+.address-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 480px) {
+  .address-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Summary Box */
+.summary-box {
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 14px;
+  color: #475569;
+}
+
+.summary-row.discount {
+  color: #16a34a;
+  font-weight: 500;
+}
+
+.summary-row.total {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 12px;
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0;
+}
+
+.promo-badge {
+  font-size: 11px;
+  background: #dcfce7;
+  color: #15803d;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Actions */
+.actions-section {
+  display: flex;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.actions-section button {
+  flex: 1;
+}
+
+.error-alert {
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  color: #991b1b;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.error-alert mat-icon {
+  color: #ef4444;
+}
+
+/* Success Receipt Screen */
+.success-screen {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.success-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.success-icon-wrapper {
+  background: #f0fdf4;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px auto;
+  box-shadow: 0 4px 12px rgba(74, 222, 128, 0.2);
+}
+
+.success-icon {
+  font-size: 50px;
+  width: 50px;
+  height: 50px;
+  color: #22c55e;
+}
+
+.success-header h2 {
+  font-size: 26px;
+  color: #14532d;
+  margin: 0 0 6px 0;
+}
+
+.success-header p {
+  color: #166534;
+  margin: 0;
+}
+
+.receipt-card {
+  background: #fff;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  padding: 32px;
+  position: relative;
+}
+
+.receipt-card::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background-image: radial-gradient(circle, transparent, transparent 50%, #fff 50%, #fff), radial-gradient(circle, #fff, #fff 50%, transparent 50%, transparent);
+  background-size: 12px 24px;
+  background-position: 0 0, 6px 0;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.05));
+}
+
+.receipt-title {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 24px;
+  font-weight: 700;
+}
+
+.receipt-meta {
+  border-bottom: 1px dashed #e2e8f0;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  font-size: 13px;
+  color: #64748b;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.receipt-meta div span {
+  display: block;
+}
+
+.receipt-meta div span:first-child {
+  font-weight: 600;
+  color: #475569;
+  margin-bottom: 2px;
+}
+
+.receipt-items {
+  margin-bottom: 24px;
+}
+
+.receipt-item-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #334155;
+}
+
+.receipt-item-name {
+  flex-grow: 1;
+}
+
+.receipt-item-qty {
+  color: #64748b;
+  margin-right: 16px;
+}
+
+.receipt-totals {
+  border-top: 1px solid #f1f5f9;
+  padding-top: 16px;
+}
+
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+
+.receipt-total-row.discount {
+  color: #16a34a;
+}
+
+.receipt-total-row.grand-total {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  border-top: 2px solid #0f172a;
+  padding-top: 16px;
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+.receipt-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}

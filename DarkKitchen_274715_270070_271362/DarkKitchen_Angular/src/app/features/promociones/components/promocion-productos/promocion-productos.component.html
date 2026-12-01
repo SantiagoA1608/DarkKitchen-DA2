@@ -1,0 +1,97 @@
+<div class="container">
+  <div class="header">
+    <button mat-stroked-button (click)="volver()">← Volver</button>
+    @if (promocion) {
+      <h2>Productos de {{ promocion.nombre }}</h2>
+    }
+  </div>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <mat-card class="filtros-card">
+    <mat-card-header>
+      <mat-card-title>Buscar producto para asociar</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="filtros">
+        <mat-form-field appearance="outline">
+          <mat-label>Código</mat-label>
+          <input matInput [(ngModel)]="filtroCodigo" (ngModelChange)="filtrar()" placeholder="Buscar por código" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre</mat-label>
+          <input matInput [(ngModel)]="filtroNombre" (ngModelChange)="filtrar()" placeholder="Buscar por nombre" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Categoría</mat-label>
+          <mat-select [(ngModel)]="filtroCategoria" (ngModelChange)="filtrar()">
+            <mat-option value="">Todas</mat-option>
+            @for (cat of categorias; track cat) {
+              <mat-option [value]="cat">{{ cat }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+
+        <button mat-stroked-button (click)="limpiarFiltros()">Limpiar</button>
+      </div>
+
+      <table mat-table [dataSource]="productosFiltrados" class="full-width">
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let p">{{ p.nombre }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="codigo">
+          <th mat-header-cell *matHeaderCellDef>Código</th>
+          <td mat-cell *matCellDef="let p">{{ p.codigo }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="categoria">
+          <th mat-header-cell *matHeaderCellDef>Categoría</th>
+          <td mat-cell *matCellDef="let p">{{ p.categoria }}</td>
+        </ng-container>
+
+        <ng-container matColumnDef="seleccionar">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let p">
+            <button mat-raised-button color="primary" (click)="asociar(p.id)">
+              Asociar
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumnsBusqueda"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumnsBusqueda;"></tr>
+      </table>
+    </mat-card-content>
+  </mat-card>
+
+  <h3>Productos asociados</h3>
+  <table mat-table [dataSource]="promocion?.productos || []" class="full-width">
+    <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef>Nombre</th>
+      <td mat-cell *matCellDef="let producto">{{ producto.nombre }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="codigo">
+      <th mat-header-cell *matHeaderCellDef>Código</th>
+      <td mat-cell *matCellDef="let producto">{{ producto.codigo }}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="acciones">
+      <th mat-header-cell *matHeaderCellDef>Acciones</th>
+      <td mat-cell *matCellDef="let producto">
+        <button mat-icon-button color="warn" (click)="desasociar(producto.id)">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>

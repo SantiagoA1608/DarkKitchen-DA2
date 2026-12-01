@@ -1,0 +1,155 @@
+<div class="list-container">
+  <!-- Header Section -->
+  <div class="header-section">
+    <div class="title-group">
+      <h2>Catálogo de Productos</h2>
+      <p class="subtitle">Consulte, filtre y gestione los productos del sistema.</p>
+    </div>
+    <div class="action-buttons" *ngIf="esAdmin">
+      <button mat-raised-button color="accent" (click)="importar()" matTooltip="Importar productos desde JSON/XML">
+        <mat-icon>publish</mat-icon> Importar productos
+      </button>
+      <button mat-raised-button color="primary" (click)="nuevo()" matTooltip="Agregar un nuevo producto al catálogo">
+        <mat-icon>add</mat-icon> Nuevo producto
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Card -->
+  <div class="main-card">
+    <!-- Filters Section -->
+    <div class="filters-section">
+      <!-- Search by Name -->
+      <div class="filter-field">
+        <mat-form-field appearance="outline">
+          <mat-label>Nombre del producto</mat-label>
+          <input matInput [(ngModel)]="filtroNombre" (ngModelChange)="cargarProductos()" placeholder="Ej: Tallarines" />
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <!-- Search by Line -->
+      <div class="filter-field">
+        <mat-form-field appearance="outline">
+          <mat-label>Línea de producto</mat-label>
+          <input matInput [(ngModel)]="filtroLinea" (ngModelChange)="cargarProductos()" placeholder="Ej: Italiana, Gourmet" />
+          <mat-icon matSuffix>restaurant_menu</mat-icon>
+        </mat-form-field>
+      </div>
+
+      <!-- Filter by Category -->
+      <div class="filter-field">
+        <mat-form-field appearance="outline">
+          <mat-label>Categoría</mat-label>
+          <mat-select [(ngModel)]="filtroCategoria" (selectionChange)="cargarProductos()">
+            <mat-option value="">Todas las categorías</mat-option>
+            <mat-option value="0">Pastas</mat-option>
+            <mat-option value="1">Parrilla</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Filter by Active State (Admin only) -->
+      <div class="filter-field" *ngIf="esAdmin">
+        <mat-form-field appearance="outline">
+          <mat-label>Estado</mat-label>
+          <mat-select [(ngModel)]="filtroActivo" (selectionChange)="cargarProductos()">
+            <mat-option value="todos">Todos los estados</mat-option>
+            <mat-option value="activos">Activos</mat-option>
+            <mat-option value="inactivos">Inactivos</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <!-- Table Section -->
+    <div *ngIf="productos.length > 0; else emptyState">
+      <table mat-table [dataSource]="productos" class="products-table">
+        <!-- Code Column -->
+        <ng-container matColumnDef="codigo">
+          <th mat-header-cell *matHeaderCellDef>Código</th>
+          <td mat-cell *matCellDef="let p"><strong>{{ p.codigo }}</strong></td>
+        </ng-container>
+
+        <!-- Name Column -->
+        <ng-container matColumnDef="nombre">
+          <th mat-header-cell *matHeaderCellDef>Nombre</th>
+          <td mat-cell *matCellDef="let p">{{ p.nombre }}</td>
+        </ng-container>
+
+        <!-- Price Column -->
+        <ng-container matColumnDef="precio">
+          <th mat-header-cell *matHeaderCellDef>Precio</th>
+          <td mat-cell *matCellDef="let p" style="font-weight: 600;">$ {{ p.precio | number:'1.2-2' }}</td>
+        </ng-container>
+
+        <!-- Product Line Column -->
+        <ng-container matColumnDef="lineaProducto">
+          <th mat-header-cell *matHeaderCellDef>Línea</th>
+          <td mat-cell *matCellDef="let p">{{ p.lineaProducto || '-' }}</td>
+        </ng-container>
+
+        <!-- Category Column -->
+        <ng-container matColumnDef="categoria">
+          <th mat-header-cell *matHeaderCellDef>Categoría</th>
+          <td mat-cell *matCellDef="let p">
+            <span class="badge" 
+                  [class.badge-pasta]="getCategoriaLabel(p.categoria) === 'Pastas'"
+                  [class.badge-parrilla]="getCategoriaLabel(p.categoria) === 'Parrilla'"
+                  [class.badge-other]="getCategoriaLabel(p.categoria) !== 'Pastas' && getCategoriaLabel(p.categoria) !== 'Parrilla'">
+              {{ getCategoriaLabel(p.categoria) }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Images Column -->
+        <ng-container matColumnDef="imagenes">
+          <th mat-header-cell *matHeaderCellDef>Imágenes</th>
+          <td mat-cell *matCellDef="let p">
+            <div class="product-images-cell" *ngIf="p.linksImagenes && p.linksImagenes.length > 0; else noImg">
+              <a *ngFor="let img of p.linksImagenes; let i = index" [href]="img" target="_blank" class="img-link" [title]="'Ver imagen ' + (i+1)" matTooltip="Ver imagen ampliada">
+                <img [src]="img" alt="imagen" class="table-thumb" onerror="this.src='public/no-image.png'; this.onerror=null;">
+              </a>
+            </div>
+            <ng-template #noImg>
+              <span class="no-image-text">Sin imágenes</span>
+            </ng-template>
+          </td>
+        </ng-container>
+
+        <!-- Active Status Column (Admin only) -->
+        <ng-container matColumnDef="estado">
+          <th mat-header-cell *matHeaderCellDef>Estado</th>
+          <td mat-cell *matCellDef="let p">
+            <span class="badge" [class.badge-activo]="p.estadoActivo" [class.badge-inactivo]="!p.estadoActivo">
+              {{ p.estadoActivo ? 'Activo' : 'Inactivo' }}
+            </span>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column (Admin only) -->
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef></th>
+          <td mat-cell *matCellDef="let p">
+            <button mat-icon-button color="primary" class="edit-btn" *ngIf="esAdmin" (click)="editar(p.id)" matTooltip="Editar producto">
+              <mat-icon>edit</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <!-- Header and Row Declarations -->
+        <tr mat-header-row *matHeaderRowDef="columnas"></tr>
+        <tr mat-row *matRowDef="let row; columns: columnas;"></tr>
+      </table>
+    </div>
+
+    <!-- Empty State -->
+    <ng-template #emptyState>
+      <div class="empty-state-container">
+        <mat-icon class="empty-icon">search_off</mat-icon>
+        <h3>No se encontraron productos</h3>
+        <p>Intente modificando los filtros de búsqueda.</p>
+      </div>
+    </ng-template>
+  </div>
+</div>

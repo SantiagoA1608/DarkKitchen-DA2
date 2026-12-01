@@ -1,0 +1,51 @@
+<div style="padding: 24px; max-width: 600px;">
+  <h2>{{ esEdicion ? 'Editar producto' : 'Nuevo producto' }}</h2>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Código</mat-label>
+    <input matInput [(ngModel)]="producto.codigo" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Nombre</mat-label>
+    <input matInput [(ngModel)]="producto.nombre" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Descripción</mat-label>
+    <textarea matInput [(ngModel)]="producto.descripcion" rows="3"></textarea>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Precio</mat-label>
+    <input matInput type="number" [(ngModel)]="producto.precio" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Línea de producto</mat-label>
+    <input matInput [(ngModel)]="producto.lineaProducto" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Categoría</mat-label>
+    <mat-select [(ngModel)]="producto.categoria">
+      <mat-option *ngFor="let c of categorias" [value]="c.value">{{ c.label }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="width: 100%;">
+    <mat-label>Links de imágenes (uno por línea)</mat-label>
+    <textarea matInput [(ngModel)]="imagenesTexto" rows="3"></textarea>
+  </mat-form-field>
+
+  <mat-checkbox [(ngModel)]="producto.estadoActivo" style="margin-bottom: 16px;">
+    Activo
+  </mat-checkbox>
+
+  <p style="color: red;" *ngIf="error">{{ error }}</p>
+
+  <div style="display: flex; gap: 8px; margin-top: 16px;">
+    <button mat-raised-button color="primary" (click)="guardar()">Guardar</button>
+    <button mat-raised-button (click)="cancelar()">Cancelar</button>
+  </div>
+</div>

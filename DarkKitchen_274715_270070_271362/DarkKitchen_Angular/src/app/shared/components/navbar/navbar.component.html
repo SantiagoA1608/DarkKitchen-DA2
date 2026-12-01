@@ -1,0 +1,24 @@
+<mat-toolbar color="primary">
+  <span class="brand" (click)="irAHome()" style="cursor: pointer;">DarkKitchen</span>
+  <span class="spacer"></span>
+
+  @if (getRol() === 'Administrativo') {
+    <a mat-button routerLink="/productos">Productos</a>
+    <a mat-button routerLink="/promociones">Promociones</a>
+    <a mat-button routerLink="/pedidos">Pedidos</a>
+    <a mat-button routerLink="/usuarios">Usuarios</a>
+    <a mat-button routerLink="/auditoria">Auditoría</a>
+    <a mat-button routerLink="/tipos-entrega">Tipos de Entrega</a>
+  }
+
+  @if (getRol() === 'Cliente') {
+    <a mat-button routerLink="/productos">Productos</a>
+    <a mat-button routerLink="/pedidos">Mis Pedidos</a>
+  }
+
+  @if (getRol() === 'Preparador') {
+    <a mat-button routerLink="/pedidos">Pedidos</a>
+  }
+
+  <button mat-stroked-button (click)="logout()">Cerrar sesión</button>
+</mat-toolbar>
